@@ -1,6 +1,6 @@
 'use server'
 
-import webpush from 'web-push'
+import webpush, { PushSubscription as WebPushSubscription } from 'web-push'
 
 // 1. VAPID Details 설정 (URL 형식으로 수정되어 있음)
 webpush.setVapidDetails(
@@ -13,13 +13,13 @@ webpush.setVapidDetails(
 //    실제 환경에서는 이 배열 대신 데이터베이스(DB)를 사용해야 합니다.
 //    여기서는 DB 역할을 흉내 내기 위해 Map을 사용합니다. (key: endpoint)
 //    Next.js의 개발 모드에서는 모듈 캐싱 때문에 잠시 상태가 유지될 수 있으나, 프로덕션에서는 작동하지 않습니다.
-const subscriptions = new Map<string, PushSubscription>();
+const subscriptions = new Map<string, WebPushSubscription>();
 
 // --- DB 연동이 필요 없는 경우 (테스트 목적) ---
 // const subscriptions: PushSubscription[] = [];
 
 // 2. 구독 정보 저장 (여러 구독자 지원)
-export async function subscribeUser(sub: PushSubscription) {
+export async function subscribeUser(sub: WebPushSubscription) {
   // 실제 DB 로직: await db.subscriptions.upsert({ where: { endpoint: sub.endpoint }, update: sub, create: sub })
 
   // 임시 Map 저장: endpoint를 키로 사용하여 저장 (중복 구독 방지)

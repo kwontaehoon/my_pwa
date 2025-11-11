@@ -3,23 +3,20 @@
 import { createClient } from "@/utils/supabase/server";
 import webpush, { PushSubscription as WebPushSubscription } from "web-push";
 
-// 1. VAPID Details 설정 (URL 형식으로 수정되어 있음)
 webpush.setVapidDetails(
   "mailto:gju04195@gmail.com",
   process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
   process.env.VAPID_PRIVATE_KEY!
 );
 
-// --- DB 연동이 필요 없는 경우 (테스트 목적) ---
+// 테스트
 // const subscriptions = new Map<string, WebPushSubscription>();
-
 
 // 2. 구독 정보 저장 (여러 구독자 지원)
 export async function subscribeUser(sub: WebPushSubscription) {
 
+  // 테스트
   // subscriptions.set(sub.endpoint, sub); 
-  // console.log(`새 구독자 저장됨. 현재 구독자 수: ${subscriptions}`);
-
 
   console.log("구독 정보 저장", sub.endpoint);
   const supabase = await createClient();
@@ -63,9 +60,10 @@ export async function unsubscribeUser(endpoint: string) {
 
 // 4. 알림 전송 (모든 구독자에게 전송)
 export async function sendNotification(message: string) {
-  // DB 연동 시: const activeSubs = await db.subscriptions.findMany();
 
+  // 테스트
   // const activeSubs = Array.from(subscriptions.values());
+  
   const supabase = await createClient();
   const { data, error } = await supabase.from("subscriptions").select();
 
